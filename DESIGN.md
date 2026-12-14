@@ -69,7 +69,8 @@ Sentence case everywhere. No all-caps labels and no eyebrow text above headings.
 - On a computer, pointing at the hero picture lifts its pieces a few pixels, the cubes in a short ripple.
 - Once on view: the price cubes stack up, bottom row first; the Keim devices slide in.
 - On scroll: the hero picture's layers drift apart a little (the phone most).
-- Now and then: the header cube hops (never spins).
+- Always: the cube emblem in the top bar is a real 3D cube that turns slowly, one turn every 16 seconds (Eli, 2026-12-14; replaces the old hop). It starts in the exact logo pose. Reduced motion, or no 3D support, shows the still logo.
+- The top bar is dark and stays at the top of the screen while the page scrolls; the home hero sits on the same dark band.
 - Reduced motion: nothing moves; everything is shown in its final place. If the motion script fails to load, the page shows everything after 3 seconds.
 
 ## Imagery

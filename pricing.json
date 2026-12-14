@@ -17,8 +17,7 @@
   "custom":  { "price": "Priced per job", "confirmed": true },
   "systems": { "price": "Priced per job", "confirmed": true },
   "lines": {
-    "_read_me": "Single sentences on the pages that depend on what's in the price. Use one with <span data-price=\"lines.logo\"></span>.",
-    "logo": { "text": "Need a logo? We can design one.", "confirmed": false }
+    "_read_me": "Single sentences on the pages that depend on what's in the price. Use one with <span data-price=\"lines.logo\"></span>."
   },
   "lists": {
     "setup": {

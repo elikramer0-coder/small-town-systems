@@ -44,7 +44,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.6 var(--sans); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -76,17 +76,23 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1
 }
 
 /* ---------- header ---------- */
-.top { display: flex; align-items: center; gap: 8px 12px; padding: 14px 0; }
+.top { position: sticky; top: 0; z-index: 40; background: var(--ink); color: #fff; }
+.top-in { display: flex; align-items: center; gap: 8px 12px; padding: 10px 0; }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
 .brand:hover { color: var(--ink); }
 .brand .logo-cube { width: 28px; height: auto; }
+.top .brand, .top .brand:hover { color: #fff; }
+.top .brand .logo-cube { width: 32px; }
+.top :focus-visible, .hero-band :focus-visible { outline-color: #fff; }
 .top-nav { margin-left: auto; }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; }
-.nav a:hover { background: var(--paper); color: var(--ink); }
-.nav a[aria-current="page"] { font-weight: 600; background: var(--paper); }
-.top .nav-cta { min-height: 44px; padding: 0 20px; font-size: 15px; }
-.top .nav-cta[aria-current="page"] { background: var(--teal-dark); }
+.nav a { color: #fff; }
+.nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.nav a[aria-current="page"] { font-weight: 600; background: rgba(255, 255, 255, .16); }
+.top .nav-cta { min-height: 44px; padding: 0 20px; font-size: 15px; background: transparent; border-color: rgba(255, 255, 255, .55); color: #fff; }
+.top .nav-cta:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.top .nav-cta[aria-current="page"] { background: #fff; border-color: #fff; color: var(--ink); }
 @media (max-width: 560px) {
   .brand { font-size: 15px; gap: 9px; }
   .brand .logo-cube { width: 26px; }
@@ -94,24 +100,48 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1
   .top .nav-cta { padding: 0 14px; font-size: 14px; }
 }
 @media (max-width: 520px) {
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand cta" "nav nav"; padding-bottom: 4px; }
-  .brand { grid-area: brand; }
-  .top .nav-cta { grid-area: cta; }
-  .top-nav { grid-area: nav; margin: 0 0 0 -10px; }
+  .top-in { gap: 4px; }
+  .top .brand .logo-cube { width: 28px; }
+  .nav a { padding: 0 8px; }
+  .top .nav-cta { padding: 0 12px; }
 }
+@media (max-width: 400px) {
+  .brand { font-size: 14px; gap: 7px; }
+  .nav a { padding: 0 6px; font-size: 13px; }
+  .top .nav-cta { padding: 0 10px; font-size: 13px; }
+}
+@media (max-width: 366px) {
+  .brand { font-size: 13px; gap: 6px; }
+  .top-in { gap: 2px; }
+  .nav a { padding: 0 5px; }
+  .top .nav-cta { padding: 0 9px; }
+}
+/* the narrowest phones: the Prices link stays in the footer */
+@media (max-width: 354px) { .top-nav { display: none; } .top .nav-cta { margin-left: auto; } }
+.top .brand, .top .nav a, .top .nav-cta { white-space: nowrap; }
 .nowrap { white-space: nowrap; }
 
-/* the cube logo: one small hop now and then, never a spin */
-.logo-cube { transform-origin: 50% 92%; animation: cube-dance 10s cubic-bezier(.3, 0, .3, 1) 4s infinite; }
-.foot .logo-cube { animation: none; }
-@keyframes cube-dance {
-  0%, 80%, 100% { transform: none; }
-  83% { transform: translateY(-9%) rotate(-3.5deg); }
-  86% { transform: translateY(0) scale(1.04, .95); }
-  89% { transform: translateY(-5%) rotate(3deg); }
-  92% { transform: translateY(0) scale(1.02, .98); }
-  95% { transform: none; }
+/* the cube emblem in the top bar: a real 3D cube that turns slowly (Eli, 2026-12-14).
+   It starts in the exact pose of the logo (true isometric: 35.264deg down, 45deg round), with no perspective,
+   so the first frame is the logo. Visitors who ask for reduced motion, and browsers without 3D, get the still SVG. */
+.cube3d { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transform-style: preserve-3d) {
+    .top .brand .logo-cube { display: none; }
+    .cube3d { --w: 32px; --e: calc(var(--w) * 0.6804); display: block; position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.1481); }
+    .c3 { position: absolute; left: 50%; top: 50%; width: var(--e); height: var(--e); margin: calc(var(--e) / -2) 0 0 calc(var(--e) / -2); transform-style: preserve-3d; transform: rotateX(-35.264deg) rotateY(-45deg); animation: cube-turn 16s linear infinite; }
+    .cf { position: absolute; inset: 0; display: block; backface-visibility: hidden; outline: 1px solid transparent; }
+    .cf svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 12.5; }
+    .cf-top { background: #0B5C67; transform: rotateX(90deg) translateZ(calc(var(--e) / 2)); }
+    .cf-top svg { transform: rotate(270deg); }
+    .cf-a { background: #3A3F44; transform: translateZ(calc(var(--e) / 2)); }
+    .cf-b { background: #5B6268; transform: rotateY(90deg) translateZ(calc(var(--e) / 2)); }
+    .cf-c { background: #3A3F44; transform: rotateY(180deg) translateZ(calc(var(--e) / 2)); }
+    .cf-d { background: #5B6268; transform: rotateY(-90deg) translateZ(calc(var(--e) / 2)); }
+  }
 }
+@media (max-width: 520px) { .cube3d { --w: 28px; } }
+@keyframes cube-turn { to { transform: rotateX(-35.264deg) rotateY(-405deg); } }
 
 /* ---------- buttons and links ---------- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
@@ -124,6 +154,15 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1
 .link-more { display: inline-block; padding: 11px 0; line-height: 1.4; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; }
 .link-on-dark { color: #fff; }
 .link-on-dark:hover { color: var(--tint); }
+
+/* ---------- the dark band behind the home hero ---------- */
+.hero-band { background: var(--ink); color: #fff; padding-bottom: clamp(28px, 5vw, 64px); }
+.hero-band .hero-sub .hs-what { color: var(--on-dark); }
+.hero-band .link-more { color: var(--accent-on-dark); }
+.hero-band .link-more:hover { color: #fff; }
+.hero-band .btn-primary { background: #fff; color: var(--ink); }
+.hero-band .btn-primary:hover { background: var(--tint); color: var(--ink); }
+.hero-band + .section { padding-top: clamp(56px, 8vw, 104px); }
 
 /* ---------- home hero: a short headline, and a small website built from the logo cube ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding: clamp(28px, 5vw, 72px) 0 clamp(16px, 3vw, 40px); }
@@ -210,7 +249,7 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1
 .proof-band { margin-top: var(--section); padding-top: clamp(64px, 9vw, 112px); }
 .proof-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; }
 .proof-text { display: grid; gap: 14px; padding-top: 8px; }
-.proof-text p { color: var(--on-dark); font-size: 18px; font-weight: 300; max-width: 32ch; }
+.proof-text p { color: var(--muted); font-size: 18px; font-weight: 300; max-width: 32ch; }
 .proof-devices { position: relative; padding-right: 10%; margin-bottom: calc(-1 * var(--overlap)); }
 .real-browser { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
 .real-browser .mock-bar { height: 30px; gap: 12px; padding: 0 14px; }
@@ -398,7 +437,7 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1
 
 /* ---------- reduced motion: everything is shown in its final place ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .logo-cube, .iso .iso-l, .iso .ib { animation: none !important; transition: none !important; }
+  .logo-cube, .c3, .iso .iso-l, .iso .ib { animation: none !important; transition: none !important; }
   .iso .iso-l, .iso .ib { translate: none !important; }
   html { scroll-behavior: auto; }
 }
