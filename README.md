@@ -10,17 +10,15 @@ Plain static HTML and CSS, one small script for the form, no framework, no build
 
 ```
 public/                    the site, served as-is
-  index.html               Home: a three-line headline and a small website built from the logo cube, what you get, the Keim site
-                           (dark band), prices (white band), how it works, office systems (small band), the form
-  websites.html            Websites: everything a site includes, the Keim site, prices
-  office-systems.html      Office systems: Notion + AI, two example phones, priced per job (linked from the footer only)
-  prices.html              Prices: the four sizes, what building includes, every month, the terms
+  index.html               Home: dark top with a three-line headline and a small website built from the logo cube, what comes
+                           with every website, the Keim site, how it works, office systems (small band), the form. No prices.
+  prices.html              Prices (the only page with prices): Starter, Plus, Premium in three columns, each showing what it
+                           adds; Custom row; "Every plan includes" (building it, keeping it running, the terms)
   contact.html             Get a price: the two-step form
   404.html                 Not found (noindex; Cloudflare serves it with a 404 status)
   css/site.css             all styles; the design tokens are CSS variables at the top
   js/form.js               the two-step "Get a price" form
   work.html                Work: the sites we built (Keim Metal Buildings), on a laptop and a phone. Add a site by copying one work-item block.
-  js/plans.js              Prices page: tapping Starter, Plus or Premium shows what that plan includes
   js/motion.js             one-time motion: price cubes stack up, the Keim devices slide in, the hero picture's layers drift on scroll
   fonts/                   Sora, self-hosted (one variable woff2) and its license
   img/                     sts-cube.svg (the logo, exact source), keim-site-desktop.webp and keim-site-phone.webp
@@ -37,6 +35,7 @@ scripts/prices.js          stamps pricing.json into the pages; release gate
 checks/run.js              automated checks, `npm test`
 checks/serve.js            local preview, `npm start`
 DESIGN.md                  colors, type, spacing, components
+archive/                   pages and scripts no longer served (websites.html, office-systems.html, plans.js); kept, not deleted
 .github/workflows/         checks (npm test) and release gate (npm run release-check)
 ```
 

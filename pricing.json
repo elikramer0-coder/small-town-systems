@@ -1,5 +1,5 @@
 {
-  "_read_me": "Every price, plan name and 'what's included' line on the site comes from this file. Change it, run `npm run prices`, commit. Anything with \"confirmed\": false is a draft: it shows with a dotted amber underline, and the release gate (`npm run release-check`) fails until it is set to true. Prices, the monthly list and the terms were confirmed by Eli on 2026-10-31; the plan names (Starter, Plus, Premium, Custom) on 2026-11-11.",
+  "_read_me": "Every price, plan name and 'what's included' line on the site comes from this file. Change it, run `npm run prices`, commit. Anything with \"confirmed\": false is a draft: it shows with an amber \"draft wording\" label, and the release gate (`npm run release-check`) fails until it is set to true. Prices, the monthly list and the terms were confirmed by Eli on 2026-10-31; the plan names (Starter, Plus, Premium, Custom) on 2026-11-11.",
   "plans": {
     "starter": {
       "pages": 4,
