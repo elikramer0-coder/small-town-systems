@@ -61,6 +61,8 @@ Sentence case everywhere. No all-caps labels and no eyebrow text above headings.
 - **How it works**: three numbered teal stops on one line (a vertical line on phones). No cards.
 - **Get a price form**: two steps. Checkbox chips (square marks) for needs, radio chips (round marks) for plan and best way to reach. Without JavaScript both steps show as one form.
 - **Device frames**: a laptop (dark screen edge, metal base) and a real-looking phone (thin metal edge, black bezel, camera island, side buttons), both drawn in CSS. Used for the real Keim screenshots.
+- **Plan picker** (Prices): each plan card is tappable and has a "See what's included" link. It jumps to "What's included in Starter / Plus / Premium", with a three-way switch and one summary card (pages, build price, monthly price). The three lists under it are the same for every plan; `pricing.json` has one set of lists. Without JavaScript all three summaries show.
+- **Phone status bar**: time, camera island and signal and battery marks over the screenshot, so the picture runs to the edge of a thin bezel.
 - **Feature cards** (home, "What comes with every website"): four white cards, a teal icon tile, a short title and one line. Two columns on tablets, one column with the icon at the left on phones.
 - **Included cards** (Prices, "What's included"): three cards with a small tag (Paid once / Every month / Always), round check marks and hairlines between lines; the terms card is dark. A draft list shows "draft wording" on its tag.
 - **Footer**: cube and name, one line about the business, links including Office systems.

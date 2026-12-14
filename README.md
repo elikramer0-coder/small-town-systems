@@ -19,6 +19,8 @@ public/                    the site, served as-is
   404.html                 Not found (noindex; Cloudflare serves it with a 404 status)
   css/site.css             all styles; the design tokens are CSS variables at the top
   js/form.js               the two-step "Get a price" form
+  work.html                Work: the sites we built (Keim Metal Buildings), on a laptop and a phone. Add a site by copying one work-item block.
+  js/plans.js              Prices page: tapping Starter, Plus or Premium shows what that plan includes
   js/motion.js             one-time motion: price cubes stack up, the Keim devices slide in, the hero picture's layers drift on scroll
   fonts/                   Sora, self-hosted (one variable woff2) and its license
   img/                     sts-cube.svg (the logo, exact source), keim-site-desktop.webp and keim-site-phone.webp
