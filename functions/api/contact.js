@@ -2,7 +2,7 @@
 // Takes the "Get a price" form, checks Cloudflare Turnstile and a honeypot field, then emails the lead with Resend.
 //
 // Fields (step 1): needs (any of NEEDS), needs_other (write-in for "Something else"),
-//   business (business name and town, required), current_site (optional), plan (optional).
+//   business (business name and town, required), current_site (optional).
 // Fields (step 2): name (required), contact (phone or email, required), reach_by (Call / Text / Email, optional),
 //   message (optional).
 //
@@ -17,7 +17,7 @@ const HONEYPOT_FIELD = 'hp_extra';
 const TURNSTILE_FIELD = 'cf-turnstile-response';
 const NEEDS = ['New website', 'Fix or replace my website', 'Google listing & reviews', 'Notion + AI setup', 'Something else'];
 const REACH = ['Call', 'Text', 'Email'];
-const LIMITS = { business: 200, current_site: 300, needs_other: 200, plan: 40, name: 100, contact: 200, message: 2000 };
+const LIMITS = { business: 200, current_site: 300, needs_other: 200, name: 100, contact: 200, message: 2000 };
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const RESEND_URL = 'https://api.resend.com/emails';
 
@@ -94,7 +94,7 @@ async function readFields(request) {
     needs = form.getAll('needs');
   }
   const out = {};
-  for (const key of ['business', 'current_site', 'needs_other', 'plan', 'name', 'contact', 'reach_by', 'message', '_return', HONEYPOT_FIELD, TURNSTILE_FIELD]) {
+  for (const key of ['business', 'current_site', 'needs_other', 'name', 'contact', 'reach_by', 'message', '_return', HONEYPOT_FIELD, TURNSTILE_FIELD]) {
     out[key] = typeof raw[key] === 'string' ? raw[key].trim() : '';
   }
   out.needs = NEEDS.filter((n) => needs.includes(n));
@@ -138,7 +138,6 @@ function leadText(f) {
     `Something else: ${f.needs_other || '(not given)'}`,
     `Business and town: ${f.business}`,
     `Website now: ${f.current_site || '(not given)'}`,
-    `Plan that looks right: ${f.plan || '(not picked)'}`,
     '',
     'STEP 2',
     `Name: ${f.name}`,

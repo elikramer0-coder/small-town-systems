@@ -1,6 +1,8 @@
 # smalltownsystems.com
 
-The website for Small Town Systems: custom websites and Notion + AI office systems for small-town businesses in central Kansas.
+The website for Small Town Systems: custom websites, plus Notion + AI office systems on request.
+
+**Cleanup, 2026-12-14 (Eli):** three pages only (Home, Prices, Contact); prices appear on the Prices page and nowhere else; no "small-town businesses in central Kansas" line; the form no longer asks for a plan. The old Websites and Office systems pages are kept, unserved, in `archive/` and their addresses redirect to the home page. Some notes below still describe the earlier five-page site.
 
 Plain static HTML and CSS, one small script for the form, no framework, no build step on Cloudflare. Hosted on Cloudflare Pages. The "Get a price" form posts to a Pages Function that checks Turnstile and a honeypot, then emails the lead through Resend. The design system is written down in `DESIGN.md`.
 

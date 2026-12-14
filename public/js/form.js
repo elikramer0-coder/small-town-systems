@@ -1,5 +1,5 @@
 // "Get a price" form: <form data-contact>. Two steps with JavaScript, one plain form without it.
-// Step 1: what they need (and a write-in for "Something else"), business name and town, website now, plan.
+// Step 1: what they need (and a write-in for "Something else"), business name and town, website now.
 // Step 2: name, phone or email, best way to reach them, anything else. Posts to /api/contact.
 (function () {
   var forms = document.querySelectorAll('form[data-contact]');

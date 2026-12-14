@@ -285,9 +285,8 @@ async function checkNewPages(pages) {
       const values = [...m[0].matchAll(/name="needs" value="([^"]+)"/g)].map((x) => x[1]);
       check(JSON.stringify(values) === JSON.stringify(NEEDS), `${path.relative(ROOT, f)}: form choices are the approved five`, `found ${values.join(' | ')}`);
       const plans = [...m[0].matchAll(/name="plan"[^>]*value="([^"]+)"/g)].map((x) => x[1]);
-      const names = pricing.names.sets[pricing.names.use];
-      const wantPlans = [names.starter, names.standard, names.large, 'Not sure'];
-      check(JSON.stringify(plans) === JSON.stringify(wantPlans), `${path.relative(ROOT, f)}: plan choices are the price-file names plus Not sure`, `found ${plans.join(' | ')}`);
+      // Eli, 2026-12-14: prices only on the Prices page, so the form does not ask for a plan
+      check(plans.length === 0, `${path.relative(ROOT, f)}: the form does not ask for a plan`, `found ${plans.join(' | ')}`);
       const reach = [...m[0].matchAll(/name="reach_by" value="([^"]+)"/g)].map((x) => x[1]);
       check(JSON.stringify(reach) === JSON.stringify(['Call', 'Text', 'Email']), `${path.relative(ROOT, f)}: best way to reach is Call, Text, Email`);
       for (const field of ['business', 'current_site', 'needs_other', 'name', 'contact', 'message']) {
@@ -301,10 +300,12 @@ async function checkNewPages(pages) {
   const names = pricing.names.sets[pricing.names.use];
   check(pricing.names.confirmed === true && [names.starter, names.standard, names.large, names.custom].join(' / ') === 'Starter / Plus / Premium / Custom',
     'plan names: Starter / Plus / Premium / Custom, confirmed', `found ${[names.starter, names.standard, names.large, names.custom].join(' / ')}`);
-  const websites = await fs.readFile(path.join(PUBLIC, 'websites.html'), 'utf8');
-  const logoLine = websites.match(/<span data-price="lines\.logo"( data-draft)?>([^<]*)<\/span>/);
-  check(Boolean(logoLine) && Boolean(logoLine[1]) === (pricing.lines.logo.confirmed !== true),
-    `websites page: the logo sentence comes from pricing.json and is marked ${pricing.lines.logo.confirmed === true ? 'confirmed' : 'draft'}`);
+  // Eli, 2026-12-14: no price anywhere but the Prices page
+  for (const f of pages.filter((p) => path.basename(p) !== 'prices.html')) {
+    const html = await fs.readFile(f, 'utf8');
+    const money = html.replace(/<script[\s\S]*?<\/script>/g, '').match(/\$\s?\d/);
+    check(!money, `${path.relative(ROOT, f)}: no price shown (prices live on the Prices page only)`, money && `found "${money[0]}"`);
+  }
   let drift = 0;
   let stamped = 0;
   for (const f of pages) {
@@ -330,7 +331,7 @@ async function checkContactFunction() {
   };
   const GOOD = {
     needs: ['New website', 'Google listing & reviews', 'Something else'], needs_other: 'A booking calendar',
-    business: 'Main Street Hardware, Hesston', current_site: 'oldsite.example', plan: 'Premium',
+    business: 'Main Street Hardware, Hesston', current_site: 'oldsite.example',
     name: 'Pat', contact: 'pat@example.com', reach_by: 'Email', message: 'Our old site is slow.',
     'cf-turnstile-response': 'token',
   };
@@ -386,10 +387,10 @@ async function checkContactFunction() {
       check(r.res.status === 400 && r.data?.error === 'contact', `"${bad}" as phone or email -> 400 contact`);
     }
 
-    r = await post({ ...GOOD, needs: [], needs_other: '', current_site: '', plan: '', reach_by: '', message: '' });
+    r = await post({ ...GOOD, needs: [], needs_other: '', current_site: '', reach_by: '', message: '' });
     check(r.res.status === 200, 'only the required fields -> accepted');
     const bare = r.resendCalls[0]?.body?.text || '';
-    check(/What they need: \(nothing ticked\)/.test(bare) && /Website now: \(not given\)/.test(bare) && /Plan that looks right: \(not picked\)/.test(bare) && /Best way to reach them: \(not picked\)/.test(bare), 'empty optional answers say so in the email');
+    check(/What they need: \(nothing ticked\)/.test(bare) && /Website now: \(not given\)/.test(bare) && /Best way to reach them: \(not picked\)/.test(bare), 'empty optional answers say so in the email');
 
     r = await post({ ...GOOD, needs: ['New website', 'Free iPhone', 'Notion + AI setup'], reach_by: 'Carrier pigeon' });
     const odd = r.resendCalls[0]?.body?.text || '';
@@ -425,7 +426,7 @@ async function checkContactFunction() {
     check(sent?.to?.[0] === 'eli@smalltownsystems.com', 'LEAD_TO unset -> defaults to the owner address');
     check(sent?.reply_to === GOOD.contact, 'an email in "Phone or email" becomes the reply-to');
     check(sent?.from === ENV.LEAD_FROM, 'from is LEAD_FROM');
-    const every = ['What they need: New website, Google listing & reviews, Something else', 'Something else: A booking calendar', 'Business and town: Main Street Hardware, Hesston', 'Website now: oldsite.example', 'Plan that looks right: Premium', 'Name: Pat', 'Phone or email: pat@example.com', 'Best way to reach them: Email', 'Our old site is slow.'];
+    const every = ['What they need: New website, Google listing & reviews, Something else', 'Something else: A booking calendar', 'Business and town: Main Street Hardware, Hesston', 'Website now: oldsite.example', 'Name: Pat', 'Phone or email: pat@example.com', 'Best way to reach them: Email', 'Our old site is slow.'];
     const missingAnswers = every.filter((t) => !(sent?.text || '').includes(t));
     check(missingAnswers.length === 0, 'the lead email shows every answer', `missing: ${missingAnswers.join(' / ')}`);
     check(sent?.subject === 'New lead: Pat, Main Street Hardware, Hesston', 'subject names the person and the business');
