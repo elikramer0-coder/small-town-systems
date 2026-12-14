@@ -48,8 +48,21 @@
     "confirmed": true
   },
   "lines": {
-    "_read_me": "Single sentences on the pages that depend on what's in the price. Use one with <span data-price=\"lines.logo\"></span>."
+    "_read_me": "Single sentences on the pages that depend on what's in the price. Use one with <span data-price=\"lines.plus\"></span>. These three sit on the plan cards on the Prices page.",
+    "starter": {
+      "text": "The essentials for a small site",
+      "confirmed": false
+    },
+    "plus": {
+      "text": "Adds your Google Business Profile",
+      "confirmed": false
+    },
+    "premium": {
+      "text": "Adds a blog and more search work",
+      "confirmed": false
+    }
   },
+  "_lists_read_me": "setup and monthly are what Starter includes. plus is what Plus adds on top of Starter; premium is what Premium adds on top of Plus. Eli, 2026-12-14: Starter does not include the Google Business Profile setup, that starts with Plus; Premium adds more pages, a blog and more SEO work. The exact wording of setup, monthly, plus and premium is a draft until he confirms it. terms was confirmed 2026-10-31.",
   "lists": {
     "setup": {
       "confirmed": false,
@@ -58,18 +71,30 @@
         "Fast on phones and easy for everyone to use",
         "A contact form that emails you or prints at your shop",
         "Google basics set up: page titles, sitemap, Search Console",
-        "Your Google Business Profile set up",
         "Your domain set up, or moved over from your old provider"
       ]
     },
     "monthly": {
-      "confirmed": true,
+      "confirmed": false,
       "items": [
         "Hosting, security and backups",
         "Domain and email records looked after",
         "Contact form to your email or printer",
-        "Changes when you ask: photos, prices, hours",
-        "Google Business Profile kept current"
+        "Changes when you ask: photos, prices, hours"
+      ]
+    },
+    "plus": {
+      "confirmed": false,
+      "items": [
+        "Your Google Business Profile set up",
+        "Your Google Business Profile kept current every month"
+      ]
+    },
+    "premium": {
+      "confirmed": false,
+      "items": [
+        "A blog on your site, with new posts added for you",
+        "More search (SEO) work across your pages"
       ]
     },
     "terms": {

@@ -1,12 +1,13 @@
 // Prices page: tapping a plan shows what that plan includes.
-// Without this script the page still works: every plan's summary shows, and "See what's included" jumps to the section.
+// Starter is the base; Plus and Premium show what they add on top (pricing.json lists "plus" and "premium").
+// Without this script the page still works: every plan's summary and every list shows, and "See what's included" jumps to the section.
 (function () {
   var section = document.querySelector('[data-included]');
   if (!section) return;
   var tabs = section.querySelector('[data-plan-tabs]');
   var title = section.querySelector('[data-plan-title]');
   var nameEl = section.querySelector('[data-plan-name]');
-  var sameEl = section.querySelector('[data-plan-same]');
+  var shown = section.querySelectorAll('[data-show-for]');
   var heading = section.querySelector('h2');
   var panels = section.querySelectorAll('[data-plan-panel]');
   var cards = document.querySelectorAll('.plan[data-plan]');
@@ -26,7 +27,7 @@
     });
     if (ring) each(cards, function (c) { c.classList.toggle('is-picked', c.getAttribute('data-plan') === id); });
     nameEl.textContent = name;
-    if (sameEl) sameEl.textContent = name;
+    each(shown, function (el) { el.hidden = (' ' + el.getAttribute('data-show-for') + ' ').indexOf(' ' + id + ' ') < 0; });
     title.hidden = false;
   }
 
