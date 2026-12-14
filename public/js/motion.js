@@ -6,13 +6,13 @@
   if (!root.classList.contains('js-motion')) return;
 
   // Cubes stack up and the Keim devices slide in, once, when they come into view.
-  var targets = document.querySelectorAll('[data-stack], [data-reveal]');
+  var targets = document.querySelectorAll('[data-stack], [data-reveal], [data-rise]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.15 });
     targets.forEach(function (el) { io.observe(el); });
   } else {
     targets.forEach(function (el) { el.classList.add('is-in'); });

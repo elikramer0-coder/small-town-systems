@@ -60,14 +60,16 @@ Sentence case everywhere. No all-caps labels and no eyebrow text above headings.
 - **Price card**: a cube model (one cube per page) on a model base, the plan name, "Up to N pages", then "To build, paid once" (white box, big figure) and "Then every month" (tinted box, smaller teal figure). Custom shows a dashed cube.
 - **How it works**: three numbered teal stops on one line (a vertical line on phones). No cards.
 - **Get a price form**: two steps. Checkbox chips (square marks) for needs, radio chips (round marks) for plan and best way to reach. Without JavaScript both steps show as one form.
-- **Device frames**: a browser frame (grey bar, three dots) and a phone frame (dark bezel). Used for the real Keim screenshots and the office-system examples.
+- **Device frames**: a laptop (dark screen edge, metal base) and a real-looking phone (thin metal edge, black bezel, camera island, side buttons), both drawn in CSS. Used for the real Keim screenshots.
+- **Feature cards** (home, "What comes with every website"): four white cards, a teal icon tile, a short title and one line. Two columns on tablets, one column with the icon at the left on phones.
+- **Included cards** (Prices, "What's included"): three cards with a small tag (Paid once / Every month / Always), round check marks and hairlines between lines; the terms card is dark. A draft list shows "draft wording" on its tag.
 - **Footer**: cube and name, one line about the business, links including Office systems.
 
 ## Motion
 
 - Once on load: the hero picture builds itself (about 2.5 seconds). The page settles, each piece drops in and settles with one small spring, cubes bottom layer first, the phone last. Nothing loops.
 - On a computer, pointing at the hero picture lifts its pieces a few pixels, the cubes in a short ripple.
-- Once on view: the price cubes stack up, bottom row first; the Keim devices slide in.
+- Once on view: the price cubes stack up, bottom row first; the Keim devices slide in. Feature cards, the three steps and the included cards fade up one after another (`data-rise`).
 - On scroll: the hero picture's layers drift apart a little (the phone most).
 - Always: the cube emblem in the top bar is a real 3D cube that turns slowly, one turn every 16 seconds (Eli, 2026-12-14; replaces the old hop). It starts in the exact logo pose. Reduced motion, or no 3D support, shows the still logo.
 - The top bar is dark and stays at the top of the screen while the page scrolls; the home hero sits on the same dark band.
