@@ -1,0 +1,7 @@
+# Old addresses from earlier versions of the site.
+/systems      /                301
+# Pages folded into the home page on 2026-12-14.
+/websites        /  301
+/office-systems  /  301
+/concepts     /                301
+/concepts/*   /                301

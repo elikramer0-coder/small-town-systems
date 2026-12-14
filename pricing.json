@@ -1,0 +1,98 @@
+{
+  "_read_me": "Every price, plan name and 'what's included' line on the site comes from this file. Change it, run `npm run prices`, commit. Anything with \"confirmed\": false is a draft: it shows with an amber \"draft wording\" label, and the release gate (`npm run release-check`) fails until it is set to true. Prices, the monthly list and the terms were confirmed by Eli on 2026-10-31; the plan names (Starter, Plus, Premium, Custom) on 2026-11-11.",
+  "plans": {
+    "starter": {
+      "pages": 4,
+      "setup": 300,
+      "monthly": 100,
+      "confirmed": true
+    },
+    "standard": {
+      "pages": 7,
+      "setup": 500,
+      "monthly": 200,
+      "confirmed": true
+    },
+    "large": {
+      "pages": 15,
+      "setup": 1000,
+      "monthly": 350,
+      "confirmed": true
+    }
+  },
+  "names": {
+    "_read_me": "Eli chose the \"plain\" set on 2026-11-11. \"confirmed\" covers the set in use, so switching sets needs Eli again. The keys starter/standard/large are internal and never shown.",
+    "use": "plain",
+    "confirmed": true,
+    "sets": {
+      "eli": {
+        "starter": "Starter",
+        "standard": "Premium",
+        "large": "Ultra Premium",
+        "custom": "Custom"
+      },
+      "plain": {
+        "starter": "Starter",
+        "standard": "Plus",
+        "large": "Premium",
+        "custom": "Custom"
+      }
+    }
+  },
+  "custom": {
+    "price": "Priced per job",
+    "confirmed": true
+  },
+  "systems": {
+    "price": "Priced per job",
+    "confirmed": true
+  },
+  "lines": {
+    "_read_me": "Single sentences on the pages that depend on what's in the price. Use one with <span data-price=\"lines.name\"></span>. None in use right now."
+  },
+  "_lists_read_me": "setup, monthly and terms are what every plan includes (the Starter base). plus is what Plus adds on top of Starter; premium is what Premium adds on top of Plus. Eli, 2026-12-14: Starter does not include the Google Business Profile setup, that starts with Plus; Premium adds more pages, a blog and more SEO work. The exact wording of setup, monthly, plus and premium is a draft until he confirms it. terms was confirmed 2026-10-31.",
+  "lists": {
+    "setup": {
+      "confirmed": false,
+      "items": [
+        "A custom design, not a template",
+        "Fast on phones and easy for everyone to use",
+        "A contact form that emails you or prints at your shop",
+        "Google basics set up: page titles, sitemap, Search Console",
+        "Your domain set up, or moved over from your old provider"
+      ]
+    },
+    "monthly": {
+      "confirmed": false,
+      "items": [
+        "Hosting, security and backups",
+        "Domain and email records looked after",
+        "Contact form to your email or printer",
+        "Changes when you ask: photos, prices, hours"
+      ]
+    },
+    "plus": {
+      "confirmed": false,
+      "items": [
+        "Your Google Business Profile set up",
+        "Your Google Business Profile kept current every month"
+      ]
+    },
+    "premium": {
+      "confirmed": false,
+      "items": [
+        "A blog on your site, with new posts added for you",
+        "More search (SEO) work across your pages"
+      ]
+    },
+    "terms": {
+      "confirmed": true,
+      "items": [
+        "No contract. Stop any month.",
+        "Your domain, photos and content stay yours. If you leave, we hand it all over.",
+        "No promises to be #1 on Google.",
+        "Custom terms are available on request."
+      ]
+    }
+  }
+}
